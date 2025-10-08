@@ -1,0 +1,55 @@
+﻿@page "/users"
+@using LambdaNetAspire.Web.Model
+@attribute [StreamRendering(true)]
+@attribute [OutputCache(Duration = 5)]
+
+@inject UsersApiClient UserApi
+
+<PageTitle>Users</PageTitle>
+
+<h1>Create User</h1>
+
+<EditForm Model="Model" OnValidSubmit="Submit" FormName="UserForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div>
+        <label>
+            Username:
+            <InputText @bind-Value="Model!.Username" />
+        </label>
+    </div>
+
+    <div>
+        <button type="submit">Submit</button>
+    </div>
+</EditForm>
+
+@code {
+    [SupplyParameterFromForm]
+    private User? Model { get; set; }
+
+    override protected void OnInitialized()
+    {
+        Model ??= new User();
+    }
+
+    private async Task Submit()
+    {
+        if (Model is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await UserApi.CreateUserAsync(new Shared.Dtos.UserDto
+            {
+                Username = Model.Username
+            });
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+}

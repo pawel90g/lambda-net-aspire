@@ -1,0 +1,111 @@
+{
+ "Resources": {
+  "UsersQueue0AE76642": {
+   "Type": "AWS::SQS::Queue",
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete"
+  },
+  "UsersQueuePolicy814CC2E9": {
+   "Type": "AWS::SQS::QueuePolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sqs:SendMessage",
+       "Condition": {
+        "ArnEquals": {
+         "aws:SourceArn": {
+          "Ref": "UsersTopic1D5E08E9"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "sns.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::GetAtt": [
+         "UsersQueue0AE76642",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Queues": [
+     {
+      "Ref": "UsersQueue0AE76642"
+     }
+    ]
+   }
+  },
+  "UsersQueueUsersProcessingServerlessStackUsersTopic42E5EA95807E6227": {
+   "Type": "AWS::SNS::Subscription",
+   "Properties": {
+    "Endpoint": {
+     "Fn::GetAtt": [
+      "UsersQueue0AE76642",
+      "Arn"
+     ]
+    },
+    "Protocol": "sqs",
+    "TopicArn": {
+     "Ref": "UsersTopic1D5E08E9"
+    }
+   },
+   "DependsOn": [
+    "UsersQueuePolicy814CC2E9"
+   ]
+  },
+  "UsersTopic1D5E08E9": {
+   "Type": "AWS::SNS::Topic"
+  }
+ },
+ "Outputs": {
+  "UsersQueue62D3FA71QueueUrl": {
+   "Value": {
+    "Ref": "UsersQueue0AE76642"
+   }
+  },
+  "UsersTopic42E5EA95TopicArn": {
+   "Value": {
+    "Ref": "UsersTopic1D5E08E9"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

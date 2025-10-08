@@ -1,0 +1,95 @@
+{
+  "version": "41.0.0",
+  "artifacts": {
+    "UsersProcessingServerlessStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "UsersProcessingServerlessStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "UsersProcessingServerlessStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "UsersProcessingServerlessStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3f1ebdbca1f05ac9a32ee1b7c39f84f679bf49748e52817b526b8ee4c00e84d9.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "UsersProcessingServerlessStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-${AWS::Region}",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "UsersProcessingServerlessStack.assets"
+      ],
+      "metadata": {
+        "/UsersProcessingServerlessStack/UsersQueue/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersQueue0AE76642"
+          }
+        ],
+        "/UsersProcessingServerlessStack/UsersQueue/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersQueuePolicy814CC2E9"
+          }
+        ],
+        "/UsersProcessingServerlessStack/UsersQueue/UsersProcessingServerlessStackUsersTopic42E5EA95/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersQueueUsersProcessingServerlessStackUsersTopic42E5EA95807E6227"
+          }
+        ],
+        "/UsersProcessingServerlessStack/UsersTopic/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTopic1D5E08E9"
+          }
+        ],
+        "/UsersProcessingServerlessStack/UsersQueue62D3FA71QueueUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersQueue62D3FA71QueueUrl"
+          }
+        ],
+        "/UsersProcessingServerlessStack/UsersTopic42E5EA95TopicArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTopic42E5EA95TopicArn"
+          }
+        ],
+        "/UsersProcessingServerlessStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/UsersProcessingServerlessStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "UsersProcessingServerlessStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

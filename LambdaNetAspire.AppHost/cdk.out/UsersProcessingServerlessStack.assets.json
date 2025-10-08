@@ -1,0 +1,20 @@
+{
+  "version": "41.0.0",
+  "files": {
+    "3f1ebdbca1f05ac9a32ee1b7c39f84f679bf49748e52817b526b8ee4c00e84d9": {
+      "displayName": "UsersProcessingServerlessStack Template",
+      "source": {
+        "path": "UsersProcessingServerlessStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "3f1ebdbca1f05ac9a32ee1b7c39f84f679bf49748e52817b526b8ee4c00e84d9.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
